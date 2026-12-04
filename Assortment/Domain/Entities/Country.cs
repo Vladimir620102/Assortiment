@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace Assortment.Domain.Entities
 {
@@ -7,8 +8,9 @@ namespace Assortment.Domain.Entities
         public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required, Display(Name = "Регион")]
-        public Guid RegionId { get; set; }
-        public Region Region { get; set; } = null!;
+        public Guid? RegionId { get; set; }
+        [ValidateNever]
+        public Region? Region { get; set; } = null!;
 
         [Required, StringLength(100), Display(Name = "Название")]
         public string Name { get; set; } = null!;

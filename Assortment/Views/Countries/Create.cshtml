@@ -1,78 +1,60 @@
 @model Assortment.Domain.Entities.Country
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Новая страна";
 }
 
-<h1>Create</h1>
+<h1>Новая страна</h1>
 
-<h4>Country</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="form-group">
-                <label asp-for="RegionId" class="control-label"></label>
-                <input asp-for="RegionId" class="form-control" />
+            <div class="mb-3">
+                <label asp-for="RegionId" class="form-label"></label>
+                <select asp-for="RegionId" class="form-select" asp-items="ViewBag.Regions">
+                    <option value="">— выберите регион —</option>
+                </select>
                 <span asp-validation-for="RegionId" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Region" class="control-label"></label>
-                <input asp-for="Region" class="form-control" />
-                <span asp-validation-for="Region" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
                 <input asp-for="Name" class="form-control" />
                 <span asp-validation-for="Name" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="IsoCode" class="control-label"></label>
-                <input asp-for="IsoCode" class="form-control" />
+            <div class="mb-3">
+                <label asp-for="IsoCode" class="form-label"></label>
+                <input asp-for="IsoCode" class="form-control" maxlength="2" placeholder="TR" />
                 <span asp-validation-for="IsoCode" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Translate" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="Translate" class="form-label"></label>
                 <input asp-for="Translate" class="form-control" />
                 <span asp-validation-for="Translate" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="IsActive" class="control-label"></label>
+            <div class="form-check mb-3">
                 <input asp-for="IsActive" class="form-check-input" />
-                <span asp-validation-for="IsActive" class="text-danger"></span>
+                <label asp-for="IsActive" class="form-check-label"></label>
             </div>
 
-            <div class="form-group">
-                <label asp-for="CreatedAt" class="control-label"></label>
-                <input asp-for="CreatedAt" class="form-control" />
-                <span asp-validation-for="CreatedAt" class="text-danger"></span>
-            </div>
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a asp-action="Index" class="btn btn-secondary">Отмена</a>
 
-            <div class="form-group">
-                <label asp-for="UpdatedAt" class="control-label"></label>
-                <input asp-for="UpdatedAt" class="form-control" />
-                <span asp-validation-for="UpdatedAt" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="States" class="control-label"></label>
-                <input asp-for="States" class="form-control" />
-                <span asp-validation-for="States" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
         </form>
     </div>
 </div>
-
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index">Вернуться к списку</a>
 </div>
+ 
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

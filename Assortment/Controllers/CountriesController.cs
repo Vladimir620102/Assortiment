@@ -12,7 +12,11 @@ public class CountriesController : Controller
 
     public async Task<IActionResult> Index(bool includeInactive = false, Guid? regionId = null, CancellationToken ct = default)
     {
-        var q = _db.Countries.Include(c => c.Region).AsNoTracking().AsQueryable();
+        var q = _db.Countries
+            .Include(c => c.Region)
+            .AsNoTracking()
+            .AsQueryable();
+
         if (!includeInactive) q = q.Where(c => c.IsActive);
         if (regionId is not null) q = q.Where(c => c.RegionId == regionId);
         ViewBag.IncludeInactive = includeInactive;
@@ -30,7 +34,15 @@ public class CountriesController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Country model, CancellationToken ct = default)
     {
-        if (!ModelState.IsValid) { await PopulateRegionsAsync(ct); return View(model); }
+        if (!ModelState.IsValid)
+        {
+            var errors = ModelState
+                .Where(x => x.Value?.Errors.Count > 0)
+                .Select(x => new { Field = x.Key, Errors = x.Value!.Errors.Select(e => e.ErrorMessage) })
+                .ToList();
+            await PopulateRegionsAsync(ct); 
+            return View(model); 
+        }
         if (await _db.Countries.AnyAsync(c => c.IsoCode == model.IsoCode, ct))
         {
             ModelState.AddModelError(nameof(model.IsoCode), "Страна с таким ISO уже существует");
