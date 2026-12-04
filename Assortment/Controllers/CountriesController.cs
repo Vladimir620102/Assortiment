@@ -31,6 +31,26 @@ public class CountriesController : Controller
         return View(new Country());
     }
 
+    // GET: Countries/Details/5
+    public async Task<IActionResult> Details(System.Guid? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var country = await _db.Countries
+            .Include(c=>c.Region)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(m => m.Id == id);
+        if (country == null)
+        {
+            return NotFound();
+        }
+
+        return View(country);
+    }
+
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Country model, CancellationToken ct = default)
     {

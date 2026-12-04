@@ -1,7 +1,7 @@
 @model Assortment.Domain.Entities.Currency
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Изменить валюту";
 }
 
 <h1>Изменить валюту</h1>
@@ -9,41 +9,57 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            @Html.AntiForgeryToken()
             <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="IsoCode" class="control-label"></label>
-                <input asp-for="IsoCode" class="form-control" />
-                <span asp-validation-for="IsoCode" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Symbol" class="control-label"></label>
-                <input asp-for="Symbol" class="form-control" />
-                <span asp-validation-for="Symbol" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DecimalPlaces" class="control-label"></label>
-                <input asp-for="DecimalPlaces" class="form-control" />
-                <span asp-validation-for="DecimalPlaces" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="IsActive" class="control-label"></label>
-                <input asp-for="IsActive" class="form-check-input" />
-                <span asp-validation-for="IsActive" class="text-danger"></span>
-            </div>
-          
-            <button type="submit" class="btn btn-primary">Сохранить</button>
-            <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
+            <div class="row mb-3">
+                <label asp-for="IsoCode" class="col-sm-3 col-form-label"></label>
+                <div class="col-sm-9">
+                    <input asp-for="IsoCode" class="form-control" />
+                    <span asp-validation-for="IsoCode" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="Name" class="col-sm-3 col-form-label"></label>
+                <div class="col-sm-9">
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="Symbol" class="col-sm-3 col-form-label"></label>
+                <div class="col-sm-9">
+                    <input asp-for="Symbol" class="form-control" />
+                    <span asp-validation-for="Symbol" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="DecimalPlaces" class="col-sm-3 col-form-label"></label>
+                <div class="col-sm-9">
+                    <input asp-for="DecimalPlaces" class="form-control" />
+                    <span asp-validation-for="DecimalPlaces" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-9">
+                    <div class="form-check">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label"></label>
+                    </div>
+                    <span asp-validation-for="IsActive" class="text-danger"></span>
+                </div>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+            </div>
         </form>
     </div>
 </div>
+
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

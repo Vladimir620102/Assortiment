@@ -84,7 +84,23 @@ public class RegionsController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // GET: Region/Details/5
+    public async Task<IActionResult> Details(System.Guid? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
 
+        var region = await _db.Regions
+            .FirstOrDefaultAsync(m => m.Id == id);
+        if (region == null)
+        {
+            return NotFound();
+        }
+
+        return View(region);
+    }
 
 
 }

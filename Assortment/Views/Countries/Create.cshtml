@@ -9,50 +9,59 @@
 <hr />
 <div class="row">
     <div class="col-md-6">
-        <form asp-action="Create">
+        <form asp-action="Create" asp-route-id="@Model.Id" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="mb-3">
-                <label asp-for="RegionId" class="form-label"></label>
-                <select asp-for="RegionId" class="form-select" asp-items="ViewBag.Regions">
-                    <option value="">— выберите регион —</option>
-                </select>
-                <span asp-validation-for="RegionId" class="text-danger"></span>
+            <div class="row mb-3">
+                <label asp-for="RegionId" class="col-sm-3 col-form-label"></label>
+                <div class="col-sm-9">
+                    <select asp-for="RegionId" class="form-select" asp-items="ViewBag.Regions">
+                        <option value="">— выберите регион —</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
             </div>
 
-            <div class="mb-3">
-                <label asp-for="Name" class="form-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
+            <div class="row mb-3">
+                <label asp-for="Name" class="col-sm-3 col-form-label"></label>
+                <div class="col-sm-9">
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
             </div>
-
-            <div class="mb-3">
-                <label asp-for="IsoCode" class="form-label"></label>
-                <input asp-for="IsoCode" class="form-control" maxlength="2" placeholder="TR" />
-                <span asp-validation-for="IsoCode" class="text-danger"></span>
+            <div class="row mb-3">
+                <label asp-for="IsoCode" class="col-sm-3 col-form-label"></label>
+                <div class="col-sm-9">
+                    <input asp-for="IsoCode" class="form-control" />
+                    <span asp-validation-for="IsoCode" class="text-danger"></span>
+                </div>
             </div>
-
-            <div class="mb-3">
-                <label asp-for="Translate" class="form-label"></label>
-                <input asp-for="Translate" class="form-control" />
-                <span asp-validation-for="Translate" class="text-danger"></span>
+            <div class="row mb-3">
+                <label asp-for="Translate" class="col-sm-3 col-form-label"></label>
+                <div class="col-sm-9">
+                    <input asp-for="Translate" class="form-control" />
+                    <span asp-validation-for="Translate" class="text-danger"></span>
+                </div>
             </div>
-
-            <div class="form-check mb-3">
-                <input asp-for="IsActive" class="form-check-input" />
-                <label asp-for="IsActive" class="form-check-label"></label>
+            <div class="row mb-3">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-9">
+                    <div class="form-check">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label"></label>
+                    </div>
+                    <span asp-validation-for="IsActive" class="text-danger"></span>
+                </div>
             </div>
-
-            <button type="submit" class="btn btn-primary">Сохранить</button>
-            <a asp-action="Index" class="btn btn-secondary">Отмена</a>
-
+            <div>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+            </div>
         </form>
     </div>
 </div>
-<div>
-    <a asp-action="Index">Вернуться к списку</a>
-</div>
- 
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

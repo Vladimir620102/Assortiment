@@ -1,7 +1,7 @@
 @model Assortment.Domain.Entities.Region
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Изменить регион";
 }
 
 <h1>Изменить регион</h1>
@@ -46,17 +46,15 @@
                     <span asp-validation-for="IsActive" class="text-danger"></span>
                 </div>
             </div>
+            <hr />
+            <div>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+            </div>
         </form>
     </div>
 </div>
 
-<hr />
-
-<div>
-    <button type="submit" class="btn btn-primary">Сохранить</button>
-    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
-
-</div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

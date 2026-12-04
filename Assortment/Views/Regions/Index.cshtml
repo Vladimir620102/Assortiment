@@ -44,15 +44,7 @@
             <td>
                 @Html.DisplayFor(model => item.IsActive)
             </td>
-            <td>
-                @Html.DisplayFor(model => item.CreatedAt)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.UpdatedAt)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Countries)
-            </td>
+ 
                 <td class="text-end">
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Детали</a>
                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Изменить</a>
