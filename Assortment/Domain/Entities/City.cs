@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace Assortment.Domain.Entities
 {
@@ -8,6 +9,7 @@ namespace Assortment.Domain.Entities
 
         [Required, Display(Name = "Провинция/область")]
         public Guid StateId { get; set; }
+        [ValidateNever]
         public State State { get; set; } = null!;
 
         [Required, StringLength(100), Display(Name = "Название")]

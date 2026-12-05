@@ -1,8 +1,9 @@
 
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Assortment.Domain.Entities;
 using Assortment.Data;
+using Assortment.Domain.Entities;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 public class CitiesController : Controller
 {
@@ -13,10 +14,18 @@ public class CitiesController : Controller
         _context = context;
     }
 
+
     // GET: CITYS
-    public async Task<IActionResult> Index()    
+  
+    public async Task<IActionResult> Index(bool includeInactive = false, Guid? stateId = null, CancellationToken ct = default)
     {
-        return View(await _context.Cities.ToListAsync());
+        var q = _context.Cities.Include(s => s.State).AsNoTracking().AsQueryable();
+        if (!includeInactive) q = q.Where(s => s.IsActive);
+        if (stateId is not null) q = q.Where(s => s.StateId == stateId);
+        ViewBag.IncludeInactive = includeInactive;
+        ViewBag.StateId = stateId;
+        ViewBag.States = new SelectList(await _context.States.OrderBy(c => c.Name).ToListAsync(ct), "Id", "Name", stateId);
+        return View(await q.OrderBy(s => s.Name).ToListAsync(ct));
     }
 
     // GET: CITYS/Details/5
@@ -28,6 +37,8 @@ public class CitiesController : Controller
         }
 
         var city = await _context.Cities
+            .Include(s=>s.State)
+            .AsNoTracking()
             .FirstOrDefaultAsync(m => m.Id == id);
         if (city == null)
         {
@@ -38,8 +49,9 @@ public class CitiesController : Controller
     }
 
     // GET: CITYS/Create
-    public IActionResult Create()
+    public async Task<IActionResult> Create(CancellationToken ct = default)
     {
+        await PopulateStatesAsync(ct);
         return View();
     }
 
@@ -48,31 +60,28 @@ public class CitiesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,StateId,State,Name,Translate,IsActive,CreatedAt,UpdatedAt")] City city)
+    public async Task<IActionResult> Create(City model, CancellationToken ct = default)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            _context.Add(city);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            await PopulateStatesAsync(ct, model.StateId);
+            return View(model);
         }
-        return View(city);
+       
+        model.Id = Guid.NewGuid(); model.CreatedAt = DateTimeOffset.UtcNow;
+        _context.Cities.Add(model);
+        await _context.SaveChangesAsync(ct);
+        TempData["Success"] = $"Город «{model.Name}» создан";
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: CITYS/Edit/5
-    public async Task<IActionResult> Edit(System.Guid? id)
+    public async Task<IActionResult> Edit(System.Guid? id, CancellationToken ct = default)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
-
-        var city = await _context.Cities.FindAsync(id);
-        if (city == null)
-        {
-            return NotFound();
-        }
-        return View(city);
+        var c = await _context.Cities.FindAsync(new object[] { id }, ct);
+        if (c is null) return NotFound();
+        await PopulateStatesAsync(ct, c.StateId);
+        return View(c);
     }
 
     // POST: CITYS/Edit/5
@@ -80,34 +89,25 @@ public class CitiesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(System.Guid? id, [Bind("Id,StateId,State,Name,Translate,IsActive,CreatedAt,UpdatedAt")] City city)
+    public async Task<IActionResult> Edit(System.Guid? id, City model, CancellationToken ct = default)
     {
-        if (id != city.Id)
+        if (id != model.Id) return BadRequest();
+        if (!ModelState.IsValid)
         {
-            return NotFound();
+            await PopulateStatesAsync(ct, model.StateId);
+            return View(model);
         }
 
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                _context.Update(city);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!CityExists(city.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        return View(city);
+        if (id != model.Id) return BadRequest();
+        if (!ModelState.IsValid) { await PopulateStatesAsync(ct, model.StateId); return View(model); }
+        var e = await _context.Cities.FindAsync(new object[] { id }, ct);
+        if (e is null) return NotFound();
+        e.StateId = model.StateId; e.Name = model.Name; e.Translate = model.Translate;
+        e.IsActive = model.IsActive; e.UpdatedAt = DateTimeOffset.UtcNow;
+        await _context.SaveChangesAsync(ct);
+        TempData["Success"] = $"Город «{e.Name}» обновлен";
+        return RedirectToAction(nameof(Index));
+                        
     }
 
     // GET: CITYS/Delete/5
@@ -146,5 +146,12 @@ public class CitiesController : Controller
     private bool CityExists(System.Guid? id)
     {
         return _context.Cities.Any(e => e.Id == id);
+    }
+
+    private async Task PopulateStatesAsync(CancellationToken ct, Guid? selected = null)
+    {
+        ViewBag.States = new SelectList(
+            await _context.States.Where(c => c.IsActive).OrderBy(c => c.Name).ToListAsync(ct),
+            "Id", "Name", selected);
     }
 }

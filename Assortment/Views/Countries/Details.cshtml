@@ -5,10 +5,9 @@
 }
 
 <h1>@Model.Name</h1>
+<hr />
 
 <div>
-    <h4>Country</h4>
-    <hr />
     <dl class="row">
         <dt class="col-sm-2">Регион</dt>
         <dd class="col-sm-10">@(Model.Region?.Name ?? "—")</dd>
@@ -39,6 +38,7 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Изменить</a>
+    <a asp-action="Index" class="btn btn-secondary">К списку</a>
 </div>
+

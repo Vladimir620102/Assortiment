@@ -17,9 +17,6 @@
                 @Html.DisplayNameFor(model => model.CountryId)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Country)
-            </th>
-            <th>
                 @Html.DisplayNameFor(model => model.Name)
             </th>
             <th>
@@ -35,10 +32,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(model => item.CountryId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Country)
+                @Html.DisplayFor(model => item.Country.Name)
             </td>
             <td>
                 @Html.DisplayFor(model => item.Name)

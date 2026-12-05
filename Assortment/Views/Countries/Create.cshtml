@@ -9,9 +9,8 @@
 <hr />
 <div class="row">
     <div class="col-md-6">
-        <form asp-action="Create" asp-route-id="@Model.Id" method="post">
-            @Html.AntiForgeryToken()
-            <input type="hidden" asp-for="Id" />
+        <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="row mb-3">

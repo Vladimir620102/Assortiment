@@ -13,14 +13,6 @@
     </a>
 </div>
 
-@if (TempData["Success"] is string msg)
-{
-    <div class="alert alert-success alert-dismissible fade show">
-        @msg
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-
 <form method="get" class="row g-2 mb-3">
     <div class="col-md-4">
         <input name="search" value="@ViewBag.Search" class="form-control"

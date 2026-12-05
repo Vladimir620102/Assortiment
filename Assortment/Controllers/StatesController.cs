@@ -31,7 +31,11 @@ public class StatesController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(State model, CancellationToken ct = default)
     {
-        if (!ModelState.IsValid) { await PopulateCountriesAsync(ct, model.CountryId); return View(model); }
+        if (!ModelState.IsValid)
+        {
+            await PopulateCountriesAsync(ct, model.CountryId); 
+            return View(model);
+        }
         model.Id = Guid.NewGuid(); model.CreatedAt = DateTimeOffset.UtcNow;
         _db.States.Add(model); await _db.SaveChangesAsync(ct);
         TempData["Success"] = $"Провинция «{model.Name}» создана";
@@ -87,5 +91,25 @@ public class StatesController : Controller
         ViewBag.Countries = new SelectList(
             await _db.Countries.Where(c => c.IsActive).OrderBy(c => c.Name).ToListAsync(ct),
             "Id", "Name", selected);
+    }
+
+    // GET: States/Details/5
+    public async Task<IActionResult> Details(System.Guid? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var country = await _db.States
+            .Include(c => c.Country)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(m => m.Id == id);
+        if (country == null)
+        {
+            return NotFound();
+        }
+
+        return View(country);
     }
 }
