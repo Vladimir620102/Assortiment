@@ -76,4 +76,23 @@ public class BrandsController : Controller
         TempData["Success"] = $"Бренд «{b.Name}» деактивирован";
         return RedirectToAction(nameof(Index));
     }
+
+    // GET: CITYS/Details/5
+    public async Task<IActionResult> Details(System.Guid? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var brand = await _db.Brands
+            .AsNoTracking()
+            .FirstOrDefaultAsync(m => m.Id == id);
+        if (brand == null)
+        {
+            return NotFound();
+        }
+
+        return View(brand);
+    }
 }
